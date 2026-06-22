@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineVault — Discover Films</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- ── HEADER ── -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#" class="logo" aria-label="CineVault home">
+          <span class="logo-icon">▶</span> CineVault
+        </a>
+        <p class="tagline">Your personal film library</p>
+      </div>
+    </header>
+
+    <!-- ── CONTROLS ── -->
+    <section class="controls" aria-label="Search and filter">
+      <div class="controls-inner">
+        <div class="search-wrap">
+          <label for="search-input" class="sr-only">Search movies</label>
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            placeholder="Search by title or director…"
+            autocomplete="off"
+            aria-label="Search movies"
+          />
+          <span class="search-icon" aria-hidden="true">🔍</span>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter by genre">
+          <button class="filter-btn active" data-genre="All">All</button>
+          <button class="filter-btn" data-genre="Drama">Drama</button>
+          <button class="filter-btn" data-genre="Sci-Fi">Sci-Fi</button>
+          <button class="filter-btn" data-genre="Crime">Crime</button>
+          <button class="filter-btn" data-genre="Action">Action</button>
+          <button class="filter-btn" data-genre="Animation">Animation</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── RESULTS COUNT ── -->
+    <p class="results-meta" id="results-meta" aria-live="polite"></p>
+
+    <!-- ── MOVIE GRID ── -->
+    <main id="movie-grid" class="movie-grid" aria-label="Movie results">
+      <!-- Cards injected by script.js -->
+    </main>
+
+    <!-- ── EMPTY STATE ── -->
+    <div class="empty-state hidden" id="empty-state" role="status">
+      <p class="empty-icon">🎬</p>
+      <p class="empty-title">No films found</p>
+      <p class="empty-sub">Try a different title, director, or genre.</p>
+    </div>
+
+    <!-- ── MODAL OVERLAY ── -->
+    <div class="modal-overlay hidden" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal">
+        <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+        <div class="modal-poster-wrap">
+          <img id="modal-poster" src="" alt="" class="modal-poster" />
+          <span class="modal-rating" id="modal-rating"></span>
+        </div>
+        <div class="modal-body">
+          <p class="modal-genre" id="modal-genre"></p>
+          <h2 class="modal-title" id="modal-title"></h2>
+          <p class="modal-meta" id="modal-meta"></p>
+          <p class="modal-desc" id="modal-desc"></p>
+          <div class="modal-tags" id="modal-tags"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FOOTER ── -->
+    <footer class="site-footer">
+      <p>Built with HTML · CSS · JS &nbsp;|&nbsp; <a href="https://github.com" target="_blank" rel="noopener">GitHub</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
